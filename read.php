@@ -1,7 +1,9 @@
 <?php
-    $filename = "stock.csv";
-    $csvPath = __DIR__ . DIRECTORY_SEPARATOR . "data" . DIRECTORY_SEPARATOR . $filename;
+   
 
+function getData(){
+     $filename = "stock.csv";
+        $csvPath = __DIR__ . DIRECTORY_SEPARATOR . "data" . DIRECTORY_SEPARATOR . $filename;
     //checok if file exists
     if(!file_exists($csvPath)){
         die("File not found: $filename");
@@ -26,4 +28,5 @@
     fclose($file);
     print_r($stocks);
     return $stocks;
+}
 ?>

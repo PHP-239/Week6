@@ -1,7 +1,7 @@
 <?php
     $csvPath = __DIR__ . "/data/stock.csv";
     require __DIR__ . "/read.php";
-    $aryStocks = $stocks;
+    $aryStocks = getData();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,9 +12,11 @@
 </head>
 <body>
     <?php 
-        foreach($aryStocks as $stock){
-            echo("<p>$stocks[0] $stocks[1] </p>");
+        foreach($aryStocks as $stocks){
+            $path = "images/" . $stocks[3];
+            echo("<p>$stocks[0] $stocks[1] <img src='$path' alt='$stocks[1]'> </p>");
         }
+        //echo(phpinfo());
     ?>
     
 </body>
